@@ -1,0 +1,22 @@
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050; /* Make sure it's above other content */
+  pointer-events: auto; /* Allow interaction with the overlay */
+}
+
+/* Spinner */
+.spinner-border {
+  width: 80px; /* Larger spinner */
+  height: 80px;
+  border-width: 8px;
+  color: white;
+}
