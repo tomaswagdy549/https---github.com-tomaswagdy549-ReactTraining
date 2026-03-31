@@ -16,6 +16,7 @@ export default function App() {
         { path: "/Recipes", element: <Recipes /> },
         { path: "/Brands", element: <Brands /> },
       ],
+      
     },
     {
       path: "/Admin",
