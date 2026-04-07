@@ -1,28 +1,24 @@
-import React, { Component, useEffect, useState } from "react";
 import Recipe from "../Recipe/Recipe";
 import axios from "axios";
 import Loading from "../Loading/Loading";
+import { useQuery } from "@tanstack/react-query";
 export default function Recipes() {
-  async function fetchDataFromAPI() {
-    let data = await axios.get(
-      "https://forkify-api.jonas.io/api/v2/recipes?search=beef",
-    );
-    setRecipes(data.data.data.recipes);
-    setLoading(false);
+  function fetchRecipesFromAPI() {
+    return axios.get("https://forkify-api.jonas.io/api/v2/recipes?search=beef");
   }
-  let [recipes, setRecipes] = useState([]);
-  let [loading, setLoading] = useState(true);
-  useEffect(() => {
-    let data = fetchDataFromAPI();
-  }, []);
-
+  let { data, isLoading } = useQuery({
+    queryKey: ["fetchRecipesFromAPI"],
+    queryFn: fetchRecipesFromAPI,
+  });
   return (
     <div className="container">
       <div className="row">
-        {loading ? (
+        {isLoading ? (
           <Loading />
         ) : (
-          recipes.map((val) => <Recipe key={val.id} productData={val} />)
+          data.data.data.recipes.map((val) => (
+            <Recipe key={val.id} productData={val} />
+          ))
         )}
       </div>
     </div>

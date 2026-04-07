@@ -5,18 +5,69 @@ import Footer from "./Footer/Footer";
 import HomeLayout from "./Layouts/HomeLayout/HomeLayout";
 import Recipes from "./Recipes/Recipes";
 import Brands from "./Brands/Brands";
+import NotFound from "./NotFound/NotFound";
+import SignUp from "./SignUp/SignUp";
+import SignIn from "./SignIn/SignIn";
+import ProtectedRoutes from "./ProtectedRoutes/ProtectedRoutes";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import ProductDetails from "./ProductDetails/ProductDetails";
 export default function App() {
   let routes = createBrowserRouter([
     {
       path: "/",
       element: <HomeLayout />,
       children: [
-        { index: true, element: <Products /> },
-        { path: "/Products", element: <Products /> },
-        { path: "/Recipes", element: <Recipes /> },
-        { path: "/Brands", element: <Brands /> },
+        { index: true, element: <SignIn /> },
+        {
+          path: "/Products",
+          element: (
+            <ProtectedRoutes isProtected={true}>
+              <Products />
+            </ProtectedRoutes>
+          ),
+        },
+        {
+          path: "/product-details/:id",
+          element: (
+            <ProtectedRoutes isProtected={true}>
+              <ProductDetails />
+            </ProtectedRoutes>
+          ),
+        },
+        {
+          path: "/Recipes",
+          element: (
+            <ProtectedRoutes isProtected={true}>
+              <Recipes />
+            </ProtectedRoutes>
+          ),
+        },
+        {
+          path: "/Brands",
+          element: (
+            <ProtectedRoutes isProtected={true}>
+              <Brands />
+            </ProtectedRoutes>
+          ),
+        },
+        {
+          path: "/SignUp",
+          element: (
+            <ProtectedRoutes isProtected={false}>
+              <SignUp />
+            </ProtectedRoutes>
+          ),
+        },
+        {
+          path: "/Signin",
+          element: (
+            <ProtectedRoutes isProtected={false}>
+              <SignIn />
+            </ProtectedRoutes>
+          ),
+        },
+        { path: "*", element: <NotFound /> },
       ],
-      
     },
     {
       path: "/Admin",
@@ -28,9 +79,12 @@ export default function App() {
       ],
     },
   ]);
+  let queryClient = new QueryClient();
   return (
     <>
-      <RouterProvider router={routes} />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={routes} />
+      </QueryClientProvider>
     </>
   );
 }
